@@ -1,0 +1,572 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Faculty Success Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+    --navy: #1d3557;
+    --blue: #274c77;
+    --sky: #6096ba;
+    --gold: #f4b400;
+    --cream: #fff8d6;
+    --green: #2a9d8f;
+    --rose: #b56576;
+    --light: #f4f7fb;
+    --text: #243447;
+    --white: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px;
+}
+
+.hero {
+    background: linear-gradient(135deg, var(--navy), var(--sky));
+    color: white;
+    padding: 38px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    margin: 0 0 8px;
+    font-size: 38px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin: 6px 0;
+}
+
+.sticky-alert {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--cream);
+    border-left: 8px solid var(--gold);
+    padding: 14px 18px;
+    margin: 18px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.nav a {
+    background: var(--white);
+    color: var(--navy);
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid #d7e2ec;
+    font-weight: bold;
+}
+
+.nav a:hover {
+    background: var(--navy);
+    color: white;
+}
+
+.card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 26px;
+    margin-top: 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.card h2 {
+    color: var(--navy);
+    margin-top: 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.mini-card {
+    background: #f8fbfd;
+    border: 1px solid #d7e2ec;
+    padding: 18px;
+    border-radius: 16px;
+}
+
+.edit-note {
+    background: var(--cream);
+    border-left: 6px solid var(--gold);
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 14px;
+}
+
+.warning {
+    background: #fdeaea;
+    border-left: 6px solid var(--rose);
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 14px;
+}
+
+.success {
+    background: #e8f6f3;
+    border-left: 6px solid var(--green);
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 14px;
+}
+
+button {
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    margin: 6px 4px 6px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: var(--navy);
+}
+
+.hidden {
+    display: none;
+}
+
+.progress-wrap {
+    background: #dce7ef;
+    border-radius: 999px;
+    overflow: hidden;
+    height: 26px;
+    margin: 12px 0;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, var(--green), var(--sky));
+    height: 100%;
+    width: 0%;
+    color: white;
+    text-align: center;
+    font-size: 14px;
+    line-height: 26px;
+    transition: width 0.4s ease;
+}
+
+.checklist label {
+    display: block;
+    margin: 10px 0;
+    padding: 8px;
+    background: #f8fbfd;
+    border-radius: 10px;
+}
+
+.video {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    margin-top: 14px;
+}
+
+.video iframe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.timeline {
+    display: grid;
+    gap: 12px;
+}
+
+.timeline-item {
+    border-left: 7px solid var(--sky);
+    background: #f8fbfd;
+    padding: 16px;
+    border-radius: 12px;
+}
+
+.gif-box {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.gif-box img {
+    max-width: 100%;
+    border-radius: 14px;
+    border: 1px solid #ccd6df;
+}
+
+.footer {
+    text-align: center;
+    font-size: 14px;
+    color: #5f6c7b;
+    margin: 30px;
+}
+
+@media (max-width: 700px) {
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="hero" id="top">
+    <h1>Faculty Success Hub</h1>
+    <p>Social Sciences Adjunct Faculty Guide</p>
+    <p><strong>Editable Semester Version:</strong> 2026SU</p>
+</div>
+
+<div class="sticky-alert">
+    📢 <strong>Semester Reminder:</strong>
+    <!-- EDIT HERE EACH SEMESTER -->
+    Update EVA/census dates, midterm grade deadlines, withdrawal dates, GENED instructions, and final grade deadlines before sharing.
+</div>
+
+<div class="nav">
+    <a href="#start">Start Here</a>
+    <a href="#checklist">Checklist</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#eva">EVA/Census</a>
+    <a href="#withdrawals">Withdrawals</a>
+    <a href="#midterm">Midterms</a>
+    <a href="#rsi">RSI</a>
+    <a href="#gened">GENED</a>
+    <a href="#final">Final Grades</a>
+    <a href="#resources">Resources</a>
+</div>
+
+<div class="card" id="start">
+    <h2>🏠 Start Here</h2>
+    <p>
+        Welcome! This hub gives new Social Sciences faculty a clear guide to major semester responsibilities:
+        setting up the course, completing EVA/census reporting, communicating with students, entering grades,
+        completing GENED assessment, and submitting final grades.
+    </p>
+
+    <div class="grid">
+        <div class="mini-card">
+            <h3>What this page does</h3>
+            <p>Organizes the most important expectations in one place so faculty can return to it throughout the semester.</p>
+        </div>
+        <div class="mini-card">
+            <h3>How to use it</h3>
+            <p>Work through the checklist, watch the videos, and use the timeline to know what matters at each point.</p>
+        </div>
+        <div class="mini-card">
+            <h3>How to update it</h3>
+            <p>Edit the marked semester notes, add new videos, and replace links as college processes change.</p>
+        </div>
+    </div>
+</div>
+
+<div class="card" id="checklist">
+    <h2>✅ Faculty Orientation Progress</h2>
+    <p>Check each item as you review it. This saves in the same browser.</p>
+
+    <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar">0%</div>
+    </div>
+
+    <div class="checklist">
+        <label><input type="checkbox" class="task"> I reviewed course setup expectations.</label>
+        <label><input type="checkbox" class="task"> I reviewed EVA and census procedures.</label>
+        <label><input type="checkbox" class="task"> I reviewed withdrawal and last date of attendance procedures.</label>
+        <label><input type="checkbox" class="task"> I reviewed midterm grade expectations.</label>
+        <label><input type="checkbox" class="task"> I reviewed communication, RSI, and grading expectations.</label>
+        <label><input type="checkbox" class="task"> I reviewed GENED rubric expectations.</label>
+        <label><input type="checkbox" class="task"> I reviewed final grade procedures.</label>
+    </div>
+
+    <button onclick="resetProgress()">Reset Checklist</button>
+</div>
+
+<div class="card" id="timeline">
+    <h2>📅 Semester Timeline</h2>
+
+    <div class="timeline">
+        <div class="timeline-item">
+            <h3>Before Class Begins</h3>
+            <p>Personalize faculty information, review syllabus language, check course dates, and verify EVA date accuracy.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>First 10% / Census Period</h3>
+            <p>Track EVA completion daily, enter dates in Self-Service, contact students who have not completed EVA, and certify census.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Midterm</h3>
+            <p>Enter midterm grades by the academic calendar deadline and reach out to struggling students.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>65% Withdrawal Point</h3>
+            <p>Students may withdraw without a failing grade up to the 65% point of the course.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>End of Semester</h3>
+            <p>Complete GENED rubric requirements and enter final grades by the final grade deadline.</p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>🟢 Before the Course Begins</h2>
+    <div class="checklist">
+        <label><input type="checkbox"> Add your faculty information to the course and syllabus.</label>
+        <label><input type="checkbox"> Review syllabus late-work language.</label>
+        <label><input type="checkbox"> Add any grading information that differs from the master shell.</label>
+        <label><input type="checkbox"> Check the EVA date against the academic calendar.</label>
+        <label><input type="checkbox"> Check course dates and report errors to the chair or master shell coordinator.</label>
+    </div>
+
+    <div class="warning">
+        ⚠️ <strong>Important:</strong> Social Sciences syllabi may state that late work is not accepted. If your grading approach differs,
+        clarify that in your course and syllabus.
+    </div>
+</div>
+
+<div class="card" id="eva">
+    <h2>👥 EVA and Census Reporting</h2>
+    <p>
+        The Enrollment Verification Assignment confirms student participation before the census date.
+        During the census period, faculty should collect EVA completion dates daily and enter them in Self-Service.
+    </p>
+    <p>
+        On the census date, confirm all dates are entered. If a student never completed the EVA, or completed it after the census deadline,
+        mark the student as Never Attended and certify census within 24 hours.
+    </p>
+
+    <div class="warning">
+        ⚠️ Students who do not complete EVA by 11:59 PM on the census date are withdrawn and not reinstated.
+    </div>
+
+    <button onclick="toggleSection('evaVideo')">Show / Hide EVA Video</button>
+    <button onclick="toggleSection('evaQuickCheck')">Show / Hide EVA Quick Check</button>
+
+    <div id="evaVideo" class="hidden">
+        <div class="video">
+            <iframe src="https://www.youtube.com/embed/eVpMVnIT4Hs?si=LnQOWBnE-T0_gK2x"
+            title="EVA and Census Video"
+            allowfullscreen></iframe>
+        </div>
+        <p>
+            Backup link:
+            <a href="https://youtu.be/eVpMVnIT4Hs?si=o1Srj2EzlBVWTQgM" target="_blank">Open EVA video in YouTube</a>
+        </p>
+    </div>
+
+    <div id="evaQuickCheck" class="hidden success">
+        <h3>Quick Check</h3>
+        <p><strong>Question:</strong> What should faculty do during the census period?</p>
+        <p><strong>Answer:</strong> Track EVA completion daily, enter dates in Self-Service, contact students who have not completed EVA, and certify census after verifying all information.</p>
+    </div>
+</div>
+
+<div class="card" id="withdrawals">
+    <h2>🟡 Withdrawals and Last Date of Attendance</h2>
+    <p>
+        Students may withdraw without a failing grade up to the 65% point of the course.
+        Withdrawn students will be made inactive in Canvas.
+    </p>
+    <p>
+        Faculty should enter the last date the student completed work, emailed, or otherwise participated in the course.
+    </p>
+
+    <button onclick="toggleSection('withdrawVideo')">Show / Hide Withdrawal Video</button>
+
+    <div id="withdrawVideo" class="hidden">
+        <div class="video">
+            <iframe src="https://www.youtube.com/embed/Ll0y1y2KMoM?si=nV2mE3w7JMF49VWH"
+            title="Withdrawal Video"
+            allowfullscreen></iframe>
+        </div>
+        <p>
+            Backup link:
+            <a href="https://youtu.be/Ll0y1y2KMoM?si=4YjZCuqVKASN60tD" target="_blank">Open withdrawal video in YouTube</a>
+        </p>
+    </div>
+</div>
+
+<div class="card" id="midterm">
+    <h2>📊 Midterm Grades</h2>
+    <p>
+        Midterm grades are due during the semester by the deadline listed on the academic calendar, usually by 12 PM.
+    </p>
+    <p>
+        Faculty should reach out to struggling students and help them decide whether they can successfully finish the course
+        with a transferable grade or whether they should consider withdrawing.
+    </p>
+
+    <div class="edit-note">
+        <strong>EDIT HERE:</strong> Add the current semester midterm grade deadline.
+    </div>
+</div>
+
+<div class="card" id="rsi">
+    <h2>📧 Communication, RSI, and Grading</h2>
+    <p>
+        Faculty should check email daily and respond to student messages within 24–48 hours, or within the timeline stated in the RSI statement.
+    </p>
+    <p>
+        Grading should also follow the timeline in the RSI statement and should not normally take more than one week.
+    </p>
+
+    <div class="warning">
+        ⚠️ Students often complain when instructors are slow to respond or slow to grade. Clear communication helps prevent confusion and frustration.
+    </div>
+</div>
+
+<div class="card" id="gened">
+    <h2>📈 GENED Rubric</h2>
+    <p>
+        Faculty must complete the GENED rubric for the required assignment before the end of the semester.
+        This process may change as Canvas processes are updated.
+    </p>
+
+    <div class="edit-note">
+        <strong>ADD LATER:</strong> Insert updated Canvas GENED instructions, rubric links, or training video here.
+    </div>
+</div>
+
+<div class="card" id="final">
+    <h2>🎓 Final Grades</h2>
+    <p>
+        Final grades are due by 8 AM on the date listed in the academic calendar.
+        Students who receive an F require a last date of attendance or participation.
+    </p>
+
+    <div class="warning">
+        ⚠️ There may be a grace period until noon, but faculty should aim to meet the 8 AM deadline.
+    </div>
+
+    <h3>Final Grade Entry GIF</h3>
+    <div class="gif-box">
+        <img src="https://i.imgur.com/lrR5gXb.gif"
+        alt="Animated guide showing how to enter final grades in Self-Service">
+    </div>
+</div>
+
+<div class="card" id="resources">
+    <h2>📁 Resource Library</h2>
+
+    <div class="grid">
+        <div class="mini-card">
+            <h3>EVA Video</h3>
+            <p><a href="https://youtu.be/eVpMVnIT4Hs?si=o1Srj2EzlBVWTQgM" target="_blank">Open in YouTube</a></p>
+        </div>
+
+        <div class="mini-card">
+            <h3>Withdrawal Video</h3>
+            <p><a href="https://youtu.be/Ll0y1y2KMoM?si=4YjZCuqVKASN60tD" target="_blank">Open in YouTube</a></p>
+        </div>
+
+        <div class="mini-card">
+            <h3>Final Grade GIF</h3>
+            <p><a href="https://i.imgur.com/lrR5gXb.gif" target="_blank">Open GIF</a></p>
+        </div>
+
+        <div class="mini-card">
+            <h3>Add More Resources</h3>
+            <p><!-- EDIT HERE --> Add Canvas guides, Self-Service links, GENED forms, or department contacts here.</p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>✔ Completion Message</h2>
+    <p>Use this as a final self-check after reviewing the page.</p>
+
+    <button onclick="showMessage()">I reviewed the expectations</button>
+    <p id="message" class="hidden success">
+        <strong>Thank you!</strong> You have reviewed the major faculty expectations for the semester.
+    </p>
+</div>
+
+<div class="footer">
+    Social Sciences Faculty Success Hub | Update each semester as dates, procedures, and Canvas processes change.
+    <br>
+    <a href="#top">Back to top</a>
+</div>
+
+</div>
+
+<script>
+function toggleSection(id) {
+    var section = document.getElementById(id);
+    section.classList.toggle("hidden");
+}
+
+function showMessage() {
+    document.getElementById("message").classList.remove("hidden");
+}
+
+const tasks = document.querySelectorAll(".task");
+const progressBar = document.getElementById("progressBar");
+
+function updateProgress() {
+    let checked = 0;
+    tasks.forEach((task, index) => {
+        if (task.checked) {
+            checked++;
+        }
+        localStorage.setItem("facultyTask" + index, task.checked);
+    });
+
+    let percent = Math.round((checked / tasks.length) * 100);
+    progressBar.style.width = percent + "%";
+    progressBar.textContent = percent + "%";
+}
+
+tasks.forEach((task, index) => {
+    const saved = localStorage.getItem("facultyTask" + index);
+    if (saved === "true") {
+        task.checked = true;
+    }
+    task.addEventListener("change", updateProgress);
+});
+
+function resetProgress() {
+    tasks.forEach((task, index) => {
+        task.checked = false;
+        localStorage.removeItem("facultyTask" + index);
+    });
+    updateProgress();
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>
+```
